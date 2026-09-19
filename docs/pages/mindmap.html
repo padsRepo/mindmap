@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="paddocs" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Joe Corso" />
+  <meta name="keywords" content="automation, pads, documentation, framework, bash, python, DevOps, System
+Administration, Web Development, Flask, NGINX, uWSGI, Arch Linux, Home
+Lab" />
+  <title>Technical Documentation</title>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: true }); // This tells Mermaid to automatically render diagrams on page load
+  </script>
+    <style>
+    html {
+      font-family: SpaceMono Nerd Font;
+      font-size: 10pt;
+      line-height: 1;
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: blue;
+    }
+    a:visited {
+      color: blue;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    div.abstract {
+      margin: 2em 2em 2em 2em;
+      text-align: left;
+      font-size: 85%;
+    }
+    div.abstract-title {
+      font-weight: bold;
+      text-align: center;
+      padding: 0;
+      margin-bottom: 0.5em;
+    }
+    code {
+      font-family: SpaceMono Nerd Font;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+    body{left: 25%, max-width: 75em;}
+    .dedication{font-size: 85%; display: block; margin: 2em 2em 2em 2em; text-align: center;}
+    .dedication-title{text-align: center;}
+    .dedication-title:before{content: "Dedication"; font-weight: bold}
+    .preface-title:before{content: "Preface"; font-weight: bold;}
+    footer, footer small{clear: both; float: left;}
+    #TOC {
+    position: fixed;
+    width: 20em;
+    left: 0;
+    top: 0;
+    height: 100%;
+    background-color: lightblue;
+    overflow-y: scroll;
+    padding: 1em;
+    }
+    @media only screen and (max-width: 600px) {
+    body {
+        font-size: 0.9em;
+        padding: 12px;
+    }
+    h1 {
+        font-size: 1.8em;
+    }
+    #TOC {
+        display: block;
+        position: static;
+        background-color: white;
+    }
+    }
+  </style>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Technical Documentation</h1>
+<p class="subtitle">Guides, Source Code, Syntax</p>
+<p class="author">Joe Corso</p>
+<p class="date">May, 24, 2024</p>
+<div class="abstract">
+<div class="abstract-title">Abstract</div>
+<p>Reports, Source Code, Syntax on my Computer Science research</p>
+</div>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#project-mindmap" id="toc-project-mindmap"><span
+class="toc-section-number">1</span> Project Mindmap</a>
+<ul>
+<li><a href="#project-proposal" id="toc-project-proposal"><span
+class="toc-section-number">1.1</span> Project Proposal</a></li>
+<li><a href="#project-overview" id="toc-project-overview"><span
+class="toc-section-number">1.2</span> Project Overview</a></li>
+<li><a href="#design-report" id="toc-design-report"><span
+class="toc-section-number">1.3</span> Design Report</a></li>
+<li><a href="#technical-report" id="toc-technical-report"><span
+class="toc-section-number">1.4</span> Technical Report</a></li>
+<li><a href="#final-technical-report"
+id="toc-final-technical-report"><span
+class="toc-section-number">1.5</span> Final Technical Report</a></li>
+<li><a href="#mindmap" id="toc-mindmap"><span
+class="toc-section-number">1.6</span> mindmap</a></li>
+<li><a href="#cli" id="toc-cli"><span
+class="toc-section-number">1.7</span> cli</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 data-number="1" id="project-mindmap"><span
+class="header-section-number">1</span> Project Mindmap</h1>
+<h2 data-number="1.1" id="project-proposal"><span
+class="header-section-number">1.1</span> Project Proposal</h2>
+<h3 data-number="1.1.1" id="project-title"><span
+class="header-section-number">1.1.1</span> Project Title</h3>
+<p>Mindmap</p>
+<h3 data-number="1.1.2" id="authors"><span
+class="header-section-number">1.1.2</span> Author(s)</h3>
+<p>Joe Corso</p>
+<h3 data-number="1.1.3" id="date"><span
+class="header-section-number">1.1.3</span> Date</h3>
+<p>2026-08-05</p>
+<h3 data-number="1.1.4" id="problem-statement"><span
+class="header-section-number">1.1.4</span> Problem Statement</h3>
+<p>I need a way to write notes that is simple, and works for me. When I
+have to fumble for a notepad, and a pen. Or navigate a note taking app I
+forget what I was thinking about. So it’s a project for a simple note
+taking app that works for me, so I can have a better workflow, and I
+don’t have to have so much on my mind.</p>
+<h3 data-number="1.1.5" id="objectives"><span
+class="header-section-number">1.1.5</span> Objectives</h3>
+<ul>
+<li>Simple command like notes</li>
+<li>Features at your fingertips, rather then hidden down in some
+app.</li>
+<li>Fully local.</li>
+<li>Personal for each user.</li>
+<li>Quick notes, not long winded plans or schedules.</li>
+<li>Works with a conky panel</li>
+</ul>
+<h3 data-number="1.1.6" id="scope"><span
+class="header-section-number">1.1.6</span> Scope</h3>
+<ul>
+<li>Me</li>
+<li>People working in the command line.</li>
+</ul>
+<h3 data-number="1.1.7" id="benefits"><span
+class="header-section-number">1.1.7</span> Benefits</h3>
+<ul>
+<li>Rapid note taking</li>
+<li>Gets the idea out fast</li>
+<li>More capacity to finish a thought or idea.</li>
+<li>Conky panels right on your desktop.</li>
+<li>Can be incorporated into an LLM Tool.</li>
+</ul>
+<h3 data-number="1.1.8" id="risks-challenges"><span
+class="header-section-number">1.1.8</span> Risks &amp; Challenges</h3>
+<ul>
+<li>N/A</li>
+</ul>
+<h3 data-number="1.1.9" id="resources-needed"><span
+class="header-section-number">1.1.9</span> Resources Needed</h3>
+<ul>
+<li>Time</li>
+</ul>
+<h3 data-number="1.1.10" id="approval"><span
+class="header-section-number">1.1.10</span> Approval</h3>
+<ul>
+<li>Joe Corso</li>
+</ul>
+<h2 data-number="1.2" id="project-overview"><span
+class="header-section-number">1.2</span> Project Overview</h2>
+<h3 data-number="1.2.1" id="purpose"><span
+class="header-section-number">1.2.1</span> Purpose</h3>
+<p>Create a python lib for an app that can take notes from the command
+line, or sourced from a script.</p>
+<h3 data-number="1.2.2" id="background"><span
+class="header-section-number">1.2.2</span> Background</h3>
+<p>Needing a quick way to take notes in the moment without a
+thought.</p>
+<h3 data-number="1.2.3" id="overview"><span
+class="header-section-number">1.2.3</span> Overview</h3>
+<p>Everyone always has a hard time taking notes when they have to reach
+for a pen and paper, or become experts of an app to figure out how to
+make a bullet point list. By the time you figure that out, the idea’s
+gone, and you have that sinking feeling that it’s on the tip of your
+tongue but you can’t quite remember. Next thing you know you’re awake at
+4am wondering if you left the stove on, or that you forgot something at
+work. This simple lib will help mitigate the mental cost that comes from
+decision making, so you can free your mind for the possibilities that
+lie beneath your million dollar idea.</p>
+<h3 data-number="1.2.4" id="key-features"><span
+class="header-section-number">1.2.4</span> Key Features</h3>
+<ul>
+<li>Minimalist to focus on the note. Not the features.</li>
+<li>Formatted for conky panels</li>
+</ul>
+<h3 data-number="1.2.5" id="target-audience"><span
+class="header-section-number">1.2.5</span> Target Audience</h3>
+<ul>
+<li>Developers</li>
+</ul>
+<h3 data-number="1.2.6" id="expected-impact"><span
+class="header-section-number">1.2.6</span> Expected Impact</h3>
+<ul>
+<li>Better workflow</li>
+<li>Greater motivation due to alleviation caused by making too many
+micro-decisions.</li>
+</ul>
+<h2 data-number="1.3" id="design-report"><span
+class="header-section-number">1.3</span> Design Report</h2>
+<h3 data-number="1.3.1" id="architecture-overview"><span
+class="header-section-number">1.3.1</span> Architecture Overview</h3>
+<ul>
+<li><p>Python will be used for the simplicity in incorporating it into
+other python libs, since python is my focus.</p></li>
+<li><p>CLI to write notes quickly and thoughlessly</p></li>
+<li><p>Python, and class based programming will make it easy to
+incorporate into an LLM Tool.</p></li>
+<li><p>Simplicity focuses on the note itself.</p></li>
+<li><p><a href="#paddocs">Paddocs</a> and <a href="#pads">PADS</a> will
+be used to decrease friction from the CI/CD Pipeline.</p></li>
+<li><p>No GUI to decrease development time, and time to
+deployment.</p></li>
+<li><p><code>docs</code> handles organizing documentation. It can be
+further broken into <code>pages</code>, <code>wiki</code>,
+<code>man</code>, and <code>texinfo</code>. The <code>README.md</code>,
+<code>CHANGELOG.md</code>, and <code>LICENSE</code> files can be saved
+to the root <code>docs</code> directory, therefore, it can be used on
+GitHub without major changes. Furthermore, GitHub can also use the same
+directory to point to the wiki, and pages, respectively.</p></li>
+<li><p><code>src/mindmap</code> will be for the source code. It will
+follow this format, so that the <code>pyproject.toml</code> file can be
+normalized for every project. It will only have <code>__main__</code>,
+<code>__init__</code>, and <code>cli</code> modules to stay minimal,
+with a class that handle all usecases.</p></li>
+<li><p><code>test</code> will be used to create, and build the inital
+project, as well as an env to test production as well.</p></li>
+<li><p><code>dist</code> will be generated by running
+<code>python -m build</code>, and the generated files will be copied to
+the repository.</p></li>
+<li><p><code>build</code> will be generated by running
+<code>python -m build</code>, and the generated files can be discarded.
+Do not upload them to git.</p></li>
+</ul>
+<h3 data-number="1.3.2" id="technology-stack"><span
+class="header-section-number">1.3.2</span> Technology Stack</h3>
+<ul>
+<li>Python &gt;= 3.14.6</li>
+<li>Git server via <code>git init --bare mindmap.gi</code></li>
+<li>Documentation served via paddocs-generated HTML</li>
+<li>Package Building/Managing via <code>PADS</code></li>
+</ul>
+<h3 data-number="1.3.3" id="data-flow"><span
+class="header-section-number">1.3.3</span> Data Flow</h3>
+<p>mindmap menu<br />
+mindmap new -&gt; note saved to docs/notes -&gt; conky panel updated
+-&gt; read note</p>
+<h3 data-number="1.3.4" id="directory-structure"><span
+class="header-section-number">1.3.4</span> Directory Structure</h3>
+<p>The architecture consists of a directory to store and sort notes. In
+you <code>docs*</code> directory. It also has the architecture for the
+sorce code. In your virtual env.</p>
+<pre class="plaintext"><code>-&gt; saved notes
+docs/notes
+└── note</code></pre>
+<pre class="plaintext"><code>-&gt; source dir
+.
+├── build
+│   ├── bdist.linux-x86_64
+│   └── lib
+├── dist
+│   ├── mindmap-0.0.1-py3-none-any.whl
+│   ├── mindmap-0.0.1.tar.gz
+│   ├── mindmap-0.0.2-py3-none-any.whl
+│   ├── mindmap-0.0.2.tar.gz
+│   ├── mindmap-0.0.3-py3-none-any.whl
+│   └── mindmap-0.0.3.tar.gz
+├── docs
+│   ├── CHANGELOG.md
+│   ├── LICENSE
+│   ├── README.md
+│   └── wiki
+├── pyproject.toml
+├── src/mindmap
+│   ├── cli.py
+│   ├── __init__.py
+│   ├── __main__.py
+└── test
+    ├── editable
+    └── prod</code></pre>
+<h3 data-number="1.3.5" id="uiux-design"><span
+class="header-section-number">1.3.5</span> UI/UX Design</h3>
+<ul>
+<li>CLI for ease of use, and design time.</li>
+<li>Optional packages to run in scripts</li>
+</ul>
+<h3 data-number="1.3.6" id="security-considerations"><span
+class="header-section-number">1.3.6</span> Security Considerations</h3>
+<ul>
+<li>All notes are written as plaintext to the users documents
+directory</li>
+</ul>
+<h3 data-number="1.3.7" id="scalability-plan"><span
+class="header-section-number">1.3.7</span> Scalability Plan</h3>
+<ul>
+<li>None</li>
+</ul>
+<h2 data-number="1.4" id="technical-report"><span
+class="header-section-number">1.4</span> Technical Report</h2>
+<h3 data-number="1.4.1" id="introduction"><span
+class="header-section-number">1.4.1</span> Introduction</h3>
+<p>This will show the technical report for Project Mindmap</p>
+<h3 data-number="1.4.2" id="problem-statement-1"><span
+class="header-section-number">1.4.2</span> Problem Statement</h3>
+<p>A need for a quick, easy, minimalist note taking app. No frills to
+focus on the note, and the indea behind the note.</p>
+<h3 data-number="1.4.3" id="methodology"><span
+class="header-section-number">1.4.3</span> Methodology</h3>
+<p>Using python classes, and conky panels to write, read, and delete
+notes. Formatted in a simple bulleted point list.</p>
+<p>Using Paddocs to decrease time in producing documentation</p>
+<p>Using PADS to decrease time in the CI/CD Pipeline.</p>
+<h3 data-number="1.4.4" id="implementation-details"><span
+class="header-section-number">1.4.4</span> Implementation Details</h3>
+<p>Only need three modules: - <code>__init.py__</code>: The main
+<code>Mindmap</code> class is here - <code>__main.py__</code>: To
+initialize the cli, or import into a script - <code>cli.py</code>: Run
+from the CLI</p>
+<p>Create a python class which has an optional menu which can be used
+from the CLI.</p>
+<p>Create a function to write to a text file. This function will also
+format the list.</p>
+<p>Create a function to read the text file. It must enumerate the list,
+so that it can number each line in the note. This will make it easier to
+find, sort, and delete later.</p>
+<p>Create a function which reads the note line by line, and allows the
+user to select, and delete each note.</p>
+<p>Create a function to make a new notebook for sorting notes.</p>
+<p>Create CLI functions using <a
+href="https://click.palletsprojects.com/en/stable/">click</a> which maps
+to each class function.</p>
+<p>Create a <a href="https://conky.cc/">conky</a> panel to output the
+list to the users desktop to easily read the list in the moment.</p>
+<h3 data-number="1.4.5" id="results"><span
+class="header-section-number">1.4.5</span> Results</h3>
+<p>One class which can be called in any scenario with a few simple
+functions to decrease the friction caused by scatterbrained people, when
+reaching for a notepad or opening an app. To assist in getting the idea
+from paper, to prototype.</p>
+<h3 data-number="1.4.6" id="analysis"><span
+class="header-section-number">1.4.6</span> Analysis</h3>
+<p>Consistently used<br />
+Minimal user complaints<br />
+Minimal continuous integration and development</p>
+<h3 data-number="1.4.7" id="challenges-limitations"><span
+class="header-section-number">1.4.7</span> Challenges &amp;
+Limitations</h3>
+<p>Is not a scheduling app<br />
+Does not make special formatting</p>
+<h3 data-number="1.4.8" id="recommendations"><span
+class="header-section-number">1.4.8</span> Recommendations</h3>
+<p>LLM Integration</p>
+<h3 data-number="1.4.9" id="conclusion"><span
+class="header-section-number">1.4.9</span> Conclusion</h3>
+<p>Helps keep thoughts organized</p>
+<h3 data-number="1.4.10" id="references"><span
+class="header-section-number">1.4.10</span> References</h3>
+<p>N/A</p>
+<!--
+## Research Log  
+"Running record of steps, discoveries, and next actions."
+
+---
+
+### 2025-08-12  
+[← Previous](#) | [Next →](#2025-08-13)
+
+#### Summary  
+> Short paragraph about today’s focus.
+
+#### Steps Taken  
+1. *Step 1*  
+2. *Step 2*  
+3. *Step 3*  
+
+#### Observations & Notes  
+- *Unexpected results*  
+- *Interesting patterns*  
+- *Ideas to try later*  
+
+#### Problems / Challenges  
+- *Problem and how you addressed it (or didn’t)*  
+
+#### Next Actions  
+- *Tasks for tomorrow or next session*  
+
+---
+
+### 2025-08-13  
+[← Previous](#2025-08-12) | [Next →](#2025-08-14)
+
+#### Summary  
+> Example: "Tested SAS HBA with breakout cables — confirmed all four drives detected."
+
+#### Steps Taken  
+1. Installed HBA in test PC.  
+2. Connected SAS-to-SATA cables.  
+3. Verified detection in `lsblk`.  
+
+#### Observations & Notes  
+- Breakout cable pin mismatch caused first detection failure.  
+- Older firmware on HBA required flashing to IT mode.  
+
+#### Problems / Challenges  
+- Need better airflow — drives running hot.  
+
+#### Next Actions  
+- Order fan shroud.  
+- Test with mixed SAS/SATA drives.  
+
+---
+
+### 2025-08-14  
+[← Previous](#2025-08-13) | [Next →](#)
+
+*(Continue adding sections for each workday or session)*
+
+---
+-->
+<h2 data-number="1.5" id="final-technical-report"><span
+class="header-section-number">1.5</span> Final Technical Report</h2>
+<h3 data-number="1.5.1" id="project-summary"><span
+class="header-section-number">1.5.1</span> Project Summary</h3>
+<p>Create a python lib for an app that can take notes from the command
+line, or sourced from a script.</p>
+<h3 data-number="1.5.2" id="development-process"><span
+class="header-section-number">1.5.2</span> Development Process</h3>
+<ul>
+<li>Create initial directory structure</li>
+<li>Create initial python class.</li>
+<li>Create functions to read, write, create, and delete a note or
+notebook</li>
+<li>Create CLI</li>
+<li>Create conky panel</li>
+<li>Test by taking actual notes and reminders.</li>
+<li>Create <code>pyproject.toml</code></li>
+<li>Create inline docs, based on <a href="#paddocs">paddocs</a></li>
+<li>Create pkg, and update repository</li>
+<li>Create git repository</li>
+</ul>
+<h3 data-number="1.5.3" id="features-implemented"><span
+class="header-section-number">1.5.3</span> Features Implemented</h3>
+<p>CLI<br />
+LLM Integration<br />
+CRUD Interface</p>
+<h3 data-number="1.5.4" id="technical-specifications"><span
+class="header-section-number">1.5.4</span> Technical Specifications</h3>
+<p><code>Mindmap(self, notebook='note', base_dir=os.environ.get('HOME') + '/docs/notes/')</code><br />
+<code>Mindmap.menu(self)</code><br />
+<code>Mindmap.newNote(self)</code><br />
+<code>Mindmap.readNote(self)</code><br />
+<code>Mindmap.deleteNote(self)</code><br />
+<code>Mindmap.newNotebook(self)</code></p>
+<h3 data-number="1.5.5" id="testing-validation"><span
+class="header-section-number">1.5.5</span> Testing &amp; Validation</h3>
+<ol type="1">
+<li>Set up env, activate env, and install lib<br />
+</li>
+</ol>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>  <span class="ex">$</span> python <span class="at">-m</span> venv editable</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="ex">$</span> source editable/bin/activate</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="ex">$</span> python <span class="at">-m</span> pip install <span class="at">-e</span> pyproject.toml</span></code></pre></div>
+<ol start="2" type="1">
+<li>Run from the command line:</li>
+</ol>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>  <span class="ex">$</span> mindmap <span class="at">-h</span></span></code></pre></div>
+<h3 data-number="1.5.6" id="lessons-learned"><span
+class="header-section-number">1.5.6</span> Lessons Learned</h3>
+<p>Sometimes by reinventing the wheel, you can create more efficiency on
+the backend, by just creating a way of doing things that make sense to
+you. Not every tool need to be ready for frontfacing users, or
+“production ready”.</p>
+<h3 data-number="1.5.7" id="future-work"><span
+class="header-section-number">1.5.7</span> Future Work</h3>
+<p>Find ways to help with the idea making process.</p>
+<h3 data-number="1.5.8" id="appendices"><span
+class="header-section-number">1.5.8</span> Appendices</h3>
+<ul>
+<li><a
+href="https://click.palletsprojects.com/en/stable/">click</a><br />
+</li>
+<li><a href="https://conky.cc/">conky</a><br />
+</li>
+<li><a href="#paddocs">paddocs</a><br />
+</li>
+<li><a href="#pads">pads</a></li>
+</ul>
+<hr />
+<p><small></p>
+<p>Template generated by ChatGPT<br />
+Documentation generated by <a
+href="https://padsrepo.github.io/pads/#paddocs">PADDOCS</a><br />
+Compendium section: 10-technical<br />
+Schema: 10-technical<br />
+Title: Project Mindmap<br />
+Author: Joe Corso<br />
+Created: 2025-02-05<br />
+Updated: 2026-08-07<br />
+Tags: python, LLM, notes, note taking, CLI notes<br />
+Status: [ <strong>Draft</strong> / Final / Reviewed ]<br />
+Template:<br />
+- 00-project-proposal.md<br />
+- 01-project-overview.md<br />
+- 02-design-report.md<br />
+- 03-technical-report.md<br />
+- 04-research-log.md<br />
+- 05-final-report.md</p>
+<p>License: “All Rights Reserved”<br />
+Version: 0.1.1<br />
+Branding: Mindmap<br />
+</small></p>
+<p><em><strong>version</strong></em></p>
+<p>0.0.5</p>
+<p><em><strong>author</strong></em></p>
+<p>Joe Corso</p>
+<p><em><strong>date</strong></em></p>
+<p>2025-02-05</p>
+<p><em><strong>updated</strong></em></p>
+<p>2026-08-07</p>
+<p><em><strong>copyright</strong></em></p>
+<p>Copyright 2025 Joe Corso</p>
+<p><em><strong>license</strong></em></p>
+<p>MIT License</p>
+<p><em><strong>email</strong></em></p>
+<p>pads.email.address@gmail.com</p>
+<p><em><strong>status</strong></em></p>
+<p>Production</p>
+<p><em><strong>description</strong></em></p>
+<p>A note taking app.</p>
+<h2 data-number="1.6" id="mindmap"><span
+class="header-section-number">1.6</span> mindmap</h2>
+<p>Mindmap is a small note taking app that can be used from either the
+command line, or within an app. It can also be integrated within an LLM,
+or a conky panel. The default save location of the notes is at:
+~/docs/notes/note</p>
+<table>
+<thead>
+<tr>
+<th>Modules</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#cli">cli</a></td>
+<td>Contains source code for CLI interface.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Classes</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#mindmap">Mindmap</a></td>
+<td>Base class for CRUD interface</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Functions</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#menu">menu</a></td>
+<td>Generate a menu for a script or terminal</td>
+</tr>
+<tr>
+<td><a href="#newnote">newNote</a></td>
+<td>Write a new note to <code>notebook</code>.</td>
+</tr>
+<tr>
+<td><a href="#readnote">readNote</a></td>
+<td>Read notes from <code>notebook</code></td>
+</tr>
+<tr>
+<td><a href="#deletenote">deleteNote</a></td>
+<td>Delete a note from a notebook</td>
+</tr>
+<tr>
+<td><a href="#newnotebook">newNotebook</a></td>
+<td>Create a new notebook</td>
+</tr>
+</tbody>
+</table>
+<h3 data-number="1.6.1" id="mindmap-1"><span
+class="header-section-number">1.6.1</span> Mindmap</h3>
+<p>Mindmap is the main module used to create, write, read, or delete a
+note.</p>
+<table>
+<thead>
+<tr>
+<th>Args</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>notebook (str)</td>
+<td>The notebook you want to use. Default is <code>note</code></td>
+</tr>
+<tr>
+<td>base_dir (str)</td>
+<td>Directory for your notes. Default is <code>~/docs/notes/</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Attributes</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>notebook (str)</td>
+<td>The notebook you want to use. Default is <code>note</code></td>
+</tr>
+<tr>
+<td>base_dir (str)</td>
+<td>Directory for your notes. Default is <code>~/docs/notes/</code></td>
+</tr>
+<tr>
+<td>file_path (str)</td>
+<td>Path to the current notebook file</td>
+</tr>
+</tbody>
+</table>
+<p>Examples:</p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>    <span class="im">import</span> Mindmap</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    mm <span class="op">=</span> Mindmap(notebook<span class="op">=</span><span class="st">&#39;work_notes&#39;</span>)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    mm.newNote()</span></code></pre></div>
+<h4 data-number="1.6.1.1" id="init"><span
+class="header-section-number">1.6.1.1</span> <strong>init</strong></h4>
+<p>Initialize the object with notebook and base directory</p>
+<h4 data-number="1.6.1.2" id="str"><span
+class="header-section-number">1.6.1.2</span> <strong>str</strong></h4>
+<p>Return a string representation of the class</p>
+<h4 data-number="1.6.1.3" id="repr"><span
+class="header-section-number">1.6.1.3</span> <strong>repr</strong></h4>
+<p>Return a detailed string representation of the class</p>
+<h4 data-number="1.6.1.4" id="menu"><span
+class="header-section-number">1.6.1.4</span> menu</h4>
+<p>Display the main menu and handle user interaction.</p>
+<p>This method provides a command-line interface for creating, reading,
+deleting notes, and switching notebooks.</p>
+<p>Examples:</p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>    <span class="im">import</span> Mindmap</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    mm <span class="op">=</span> Mindmap()</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    mm.menu()</span></code></pre></div>
+<h4 data-number="1.6.1.5" id="newnote"><span
+class="header-section-number">1.6.1.5</span> newNote</h4>
+<p>Create a new note in your notebook</p>
+<p>Prompts the user for input and appends it to the current notebook
+file.</p>
+<table>
+<thead>
+<tr>
+<th>Returns</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>int</td>
+<td>The number of characters written (from note.write)</td>
+</tr>
+</tbody>
+</table>
+<h4 data-number="1.6.1.6" id="readnote"><span
+class="header-section-number">1.6.1.6</span> readNote</h4>
+<p>Read notes from your notebook</p>
+<p>Displays all notes in the current notebook. If the notebook doesn’t
+exist, an error message is displayed.</p>
+<p>Example:</p>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>    mm.readNote()</span></code></pre></div>
+<h4 data-number="1.6.1.7" id="deletenote"><span
+class="header-section-number">1.6.1.7</span> deleteNote</h4>
+<p>Delete a note from your notebook</p>
+<p>Reads the current notebook, then prompts the user to specify which
+note to delete by its line number.</p>
+<p>Example:</p>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>    mm.deleteNote()</span></code></pre></div>
+<h4 data-number="1.6.1.8" id="newnotebook"><span
+class="header-section-number">1.6.1.8</span> newNotebook</h4>
+<p>Create a new notebook</p>
+<p>Prompts the user for a new notebook name and updates the current
+notebook attribute.</p>
+<p>Example:</p>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>    mm.newNotebook()</span></code></pre></div>
+<h2 data-number="1.7" id="cli"><span
+class="header-section-number">1.7</span> cli</h2>
+<p>CLI interface</p>
+<h3 data-number="1.7.1" id="cli-1"><span
+class="header-section-number">1.7.1</span> cli</h3>
+<p>Manage your notes from the CLI</p>
+<h3 data-number="1.7.2" id="newnote-1"><span
+class="header-section-number">1.7.2</span> newNote</h3>
+<p>Make a new note</p>
+<h3 data-number="1.7.3" id="readnote-1"><span
+class="header-section-number">1.7.3</span> readNote</h3>
+<p>Read a note</p>
+<h3 data-number="1.7.4" id="deletenote-1"><span
+class="header-section-number">1.7.4</span> deleteNote</h3>
+<p>Delete a note</p>
+<h3 data-number="1.7.5" id="newnotebook-1"><span
+class="header-section-number">1.7.5</span> newNotebook</h3>
+<p>Make a new notebook</p>
+
+<footer>
+  <small>All Rights Reserved (c) Joe Corso 2025</small>
+  <small>This documentation was generated using <a href="https://padsrepo.github.io/pads/#paddocs">PADDOCS</a></small>
+</footer>
+</body>
+</html>

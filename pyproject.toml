@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools >= 61.0"]
+build-backend = "setuptools.build_meta"
+
+
+[project]
+name = "mindmap"
+dynamic = ["version"]
+dependencies = [
+  "click>=8.3.2",
+]
+requires-python = ">=3.0"
+authors = [
+  {name = "Joe Corso"}, 
+  {email = "korratheexplora@hotmail.com"}
+]
+description = "Basic Note taking app, with a CLI and LLM integration."
+readme = {file = "docs/README.md", content-type = "text/markdown"}
+license = {file = "docs/LICENSE", content-type = "text/markdown"}  # or license = {file = "LICENSE.txt"} for legacy declaration
+#license-files = ["LICEN[CS]E.*"]
+keywords = ["notes", "note taking","CLI", "LLM"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Programming Language :: Python"
+]
+
+[project.urls]
+Homepage = "https://github.com/padsRepo/mindmap"
+Documentation = "https://github.com/padsRepo/mindmap/wiki/Mindmap.html"
+Repository = "https://github.com/padsRepo/mindmap.git"
+
+[tool.setuptools.dynamic]
+version = {attr = "mindmap.__init__.__version__"}
+
+[tool.setuptools.packages.find]
+where = ["src/"]  # or wherever your package code is located
+
+[tool.setuptools.package-data]
+"mindmap" = ["mindmap/*"]
+#"Bug Tracker" = "https://github.com/me/spam/issues"
+#Changelog = "https://github.com/me/spam/blob/master/CHANGELOG.md"
+
+[project.scripts]
+mindmap = "mindmap.cli:cli"
